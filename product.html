@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Product — GODPVR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2339e09b'/><text x='50' y='68' font-size='56' text-anchor='middle' font-family='sans-serif' font-weight='800' fill='%2306270f'>G</text></svg>">
+</head>
+<body>
+<header class="site"></header>
+
+<section style="padding:140px 0 90px">
+  <div class="wrap" id="pd"></div>
+
+  <div class="wrap mt4">
+    <div class="sec-head rv in"><h2>You may also <em>like</em></h2></div>
+    <div class="prod-grid" id="related"></div>
+  </div>
+</section>
+
+<footer class="site"></footer>
+
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+boot("shop.html");
+
+const id = new URLSearchParams(location.search).get("id");
+const p = getProduct(id) || PRODUCTS[0];
+document.title = p.name + " — GODPVR";
+
+let qty = 1;
+function setQty(n) { qty = Math.max(1, n); document.getElementById("qn").textContent = qty; }
+function addQty() { Cart.add(p.id, qty); }
+function buyNow() {
+  const c = Cart.get(); c[p.id] = (c[p.id] || 0) + qty; Cart.save(c);
+  location.href = "cart.html";
+}
+
+const cat = CATEGORIES.find(c => c.id === p.cat);
+
+document.getElementById("pd").innerHTML = `
+  <div class="crumb"><a href="index.html">Home</a> / <a href="shop.html">Shop</a> / <a href="shop.html?cat=${p.cat}">${cat ? cat.name : ""}</a> / ${p.name}</div>
+  <div class="pd-grid">
+    <div class="pd-stage artbg" style="--a1:${p.art?.c1};--a2:${p.art?.c2}40">
+      ${p.img
+        ? `<img src="${p.img}" alt="${p.name}" onerror="this.outerHTML=prodArtSVG(p,'pd')">`
+        : prodArtSVG(p, "pd")}
+    </div>
+    <div class="pd-info">
+      <span class="kicker"><i></i> ${p.badge || (cat ? cat.name : "")}</span>
+      <h1 class="mt2">${p.name}</h1>
+      <div class="sub">${p.sub}</div>
+      <div class="stars mt1" style="color:var(--acc2)">${starStr(p.rating)} <b style="color:var(--mut)">${p.rating} rating</b></div>
+
+      <div class="pd-price">
+        <span class="pp">${fmt(p.price)}</span>
+        <span class="mm">${fmt(p.mrp)}</span>
+        <span class="off">${discount(p)}% OFF</span>
+      </div>
+      ${p.est ? `<div class="est-note">*Indicative price — confirmed on order</div>` : ""}
+      ${p.stock ? `<div class="stock-pill"><i></i> In Stock — ready to ship</div>` : ""}
+
+      <div class="meta-rows">
+        ${p.size ? `<div class="mr"><span>Size / Quantity</span><b>${p.size}</b></div>` : ""}
+        ${p.shelf ? `<div class="mr"><span>Shelf Life</span><b>${p.shelf}</b></div>` : ""}
+        <div class="mr"><span>Category</span><b>${cat ? cat.name : p.cat}</b></div>
+        <div class="mr"><span>Delivery</span><b>FREE above ${fmt(CONFIG.freeShipMin)}</b></div>
+      </div>
+
+      <div class="pd-acts">
+        <div class="qty" style="padding:6px 8px">
+          <button onclick="setQty(qty-1)">−</button><span id="qn" style="min-width:34px">1</span><button onclick="setQty(qty+1)">+</button>
+        </div>
+        <button class="btn btn-pri" onclick="addQty()">Add to Cart 🛒</button>
+        <div class="row2">
+          <button class="btn btn-gold" onclick="buyNow()">Buy Now ⚡</button>
+          <button class="btn btn-wa" onclick="waBuyNow(p.id)">WhatsApp Order</button>
+        </div>
+      </div>
+
+      <div class="pd-sec">
+        <h3>Description</h3>
+        <p>${p.desc}</p>
+      </div>
+
+      <div class="pd-sec">
+        <h3>How to Use</h3>
+        <p>${p.howto}</p>
+      </div>
+
+      <div class="pd-sec">
+        <h3>Benefits</h3>
+        <ul class="blist">${p.benefits.map(b => `<li>${b}</li>`).join("")}</ul>
+      </div>
+
+      <div class="pd-sec">
+        <p class="dim" style="font-size:.8rem">Disclaimer: These products are dietary supplements, not a cure for any disease. Always consult your healthcare provider before starting any new supplement.</p>
+      </div>
+    </div>
+  </div>`;
+
+/* related: same category first, then others */
+const rel = [...PRODUCTS.filter(x => x.cat === p.cat && x.id !== p.id), ...PRODUCTS.filter(x => x.cat !== p.cat)].slice(0, 4);
+document.getElementById("related").innerHTML = rel.map((r, i) => productCard(r, i)).join("");
+initReveals();
+</script>
+</body>
+</html>

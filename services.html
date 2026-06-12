@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Services — GODPVR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2339e09b'/><text x='50' y='68' font-size='56' text-anchor='middle' font-family='sans-serif' font-weight='800' fill='%2306270f'>G</text></svg>">
+</head>
+<body>
+<header class="site"></header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Services</div>
+    <h1>Our <em>Services</em></h1>
+    <p>From free home delivery to membership rewards and business distributorship — GODPVR is with you at every step.</p>
+  </div>
+</section>
+
+<section style="padding:10px 0 60px">
+  <div class="wrap">
+    <div class="svc-grid" id="svclist"></div>
+  </div>
+</section>
+
+<!-- Distributorship plans -->
+<section class="blk" id="plans" style="background:linear-gradient(to bottom,transparent,rgba(255,209,102,.04),transparent)">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>Distributorship <em>Plans</em></h2>
+      <div class="spacer"></div>
+      <p>Become a GODPVR business partner — 4 plans for every budget. Product value + reward points + bonuses.</p>
+    </div>
+    <div class="plan-grid" id="planlist"></div>
+    <p class="dim mt2" style="font-size:.82rem">* BV = Business Volume target. Quarterly bonus 2%, annual bonus 1% (on Medium & Small BB plans). Contact us for details.</p>
+  </div>
+</section>
+
+<!-- Membership -->
+<section class="blk" id="membership" style="padding-top:20px">
+  <div class="wrap">
+    <div class="band rv">
+      <div class="orb" style="width:300px;height:300px;background:#6ee7ff;top:-110px;right:-60px"></div>
+      <span class="kicker"><i></i> GODPVR Membership</span>
+      <h2>Unbeatable Membership —<br><span class="grad-txt">every purchase, more rewarding.</span></h2>
+      <div class="svc-grid mt2">
+        <div class="svc" style="padding:20px"><p style="font-size:.9rem">⭐ Unlock a world of exclusive benefits & rewards</p></div>
+        <div class="svc" style="padding:20px"><p style="font-size:.9rem">🏷️ Special discounts + early access to sales</p></div>
+        <div class="svc" style="padding:20px"><p style="font-size:.9rem">🎁 Premium perks — more value for every rupee spent</p></div>
+        <div class="svc" style="padding:20px"><p style="font-size:.9rem">🤝 Top-tier service, designed around you</p></div>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-gold" id="joinwa" href="#" target="_blank" rel="noopener">Join Membership →</a>
+        <a class="btn btn-ghost" href="contact.html">Talk to Us First</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site"></footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+boot("services.html");
+
+document.getElementById("joinwa").href =
+  `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi GODPVR! I would like to join the Membership. Please send me the details.")}`;
+
+document.getElementById("svclist").innerHTML = SERVICES.map((s, i) => `
+  <div class="svc rv d${i % 4}" id="${s.id}">
+    ${s.img ? `<div style="border-radius:14px;overflow:hidden;margin-bottom:18px;aspect-ratio:16/9"><img src="${s.img}" alt="${s.name}" style="width:100%;height:100%;object-fit:cover" onerror="this.parentElement.style.display='none'"></div>` : ""}
+    <div class="ico">${s.icon}</div>
+    <h3>${s.name}</h3><p>${s.desc}</p>
+    <a class="btn btn-wa btn-sm mt2" style="display:inline-flex"
+       href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi GODPVR! I would like to know more about the '" + s.name + "' service.")}"
+       target="_blank" rel="noopener">Enquire on WhatsApp</a>
+  </div>`).join("");
+
+document.getElementById("planlist").innerHTML = PLANS.map((pl, i) => `
+  <div class="plan rv d${i} ${pl.hot ? "hot" : ""}">
+    ${pl.hot ? `<span class="tag">Most Popular</span>` : ""}
+    <h3>${pl.name}</h3>
+    <div class="pr">${fmt(pl.price)}<small> one-time</small></div>
+    <div class="bv">BV Target: ${fmt(pl.bv)}</div>
+    <ul>${pl.perks.map(x => `<li>${x}</li>`).join("")}</ul>
+    <a class="btn ${pl.hot ? "btn-gold" : "btn-pri"}" target="_blank" rel="noopener"
+       href="https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi GODPVR! I would like to join the '" + pl.name + "' distributorship plan (₹" + pl.price.toLocaleString("en-IN") + "). Please share the process.")}">Get Started →</a>
+  </div>`).join("");
+
+initReveals();
+</script>
+</body>
+</html>

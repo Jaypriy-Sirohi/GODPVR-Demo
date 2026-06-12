@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Offers & Announcements — GODPVR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%2339e09b'/><text x='50' y='68' font-size='56' text-anchor='middle' font-family='sans-serif' font-weight='800' fill='%2306270f'>G</text></svg>">
+</head>
+<body>
+<header class="site"></header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a> / Announcements</div>
+    <h1>Offers & <em>Announcements</em></h1>
+    <p>Live deals, new launches and events — all in one place.</p>
+  </div>
+</section>
+
+<section style="padding:10px 0 40px">
+  <div class="wrap">
+    <div class="offer-hero rv in">
+      <span class="kicker"><i></i> Live Offer</span>
+      <div class="pct">FLAT 30% OFF</div>
+      <p class="muted" style="max-width:56ch">A flat 30% discount is live across the entire juices & capsules range — straight off the MRP. Even heavier discounts on annual payment plans.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;margin-top:10px">
+        <div class="coupon" onclick="copyCode()" title="Click to copy">🏷️ <span id="code">GODPVR30</span></div>
+        <a class="btn btn-pri" href="shop.html">Shop the Sale →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="blk" style="padding-top:40px">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2>New Launch <em>Products</em></h2>
+      <div class="spacer"></div>
+      <p>Upcoming products & services — reaching you first.</p>
+    </div>
+    <div class="prod-grid" id="newp"></div>
+  </div>
+</section>
+
+<section class="blk" style="padding-top:0">
+  <div class="wrap">
+    <div class="band rv">
+      <div class="orb" style="width:280px;height:280px;background:#39e09b;top:-100px;left:-60px"></div>
+      <span class="kicker"><i></i> Event Registration</span>
+      <h2>Join <span class="grad-txt">GODPVR Events</span></h2>
+      <p>Health workshops, product launches and distributor meets — reserve your seat. Send your name, phone and city on WhatsApp.</p>
+      <div class="hero-cta">
+        <a class="btn btn-gold" id="evwa" href="#" target="_blank" rel="noopener">Register for an Event →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="site"></footer>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script>
+boot("offers.html");
+
+document.getElementById("evwa").href =
+  `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent("Hi GODPVR! I would like to register for the upcoming event.\nName: \nPhone: \nCity: ")}`;
+
+document.getElementById("newp").innerHTML =
+  PRODUCTS.filter(p => p.badge === "New Launch").map((p, i) => productCard(p, i)).join("");
+
+function copyCode() {
+  navigator.clipboard?.writeText("GODPVR30").then(() => toast('<span class="tick">✓</span> Coupon code copied: <b>GODPVR30</b>'));
+}
+initReveals();
+</script>
+</body>
+</html>
